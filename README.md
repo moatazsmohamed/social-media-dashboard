@@ -1,3 +1,27 @@
+<!-- project-profile-20261227 -->
+<div align="center">
+  <h1>Social Media Dashboard</h1>
+  <p><strong>An Express/MongoDB exercise for accounts and a simple post dashboard.</strong></p>
+  <p dir="rtl">تمرين ويب لتسجيل الحسابات وإدارة المنشورات.</p>
+  <p><a href="#project-at-a-glance">Project at a glance</a></p>
+</div>
+
+## Project at a glance
+
+- Browser registration and login pages.
+- Post listing, creation, modification and deletion routes.
+- Local MongoDB and Docker Compose setup.
+
+| | |
+| --- | --- |
+| **Stack** | Node.js · Express · MongoDB/Mongoose · HTML/CSS · Docker |
+| **Visual identity** | Light gray `#F5F5F5`, blue `#0077CC`, white `#FFFFFF`, charcoal `#333`. |
+| **Project status** | Coursework, separate from the Social Intelligence product. No live homepage configured. |
+
+---
+
+## Original project documentation
+
 # Social Media Dashboard — coursework
 
 An Express and MongoDB learning project with a browser-based registration, login and post dashboard. This is separate from the Social Intelligence product.
