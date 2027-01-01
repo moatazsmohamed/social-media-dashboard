@@ -49,6 +49,6 @@ Open the URL printed by the server. Browser pages live in `public/`; `app.js` co
 
 ## Verification and scope
 
-Use disposable local accounts and sample posts. Check registration, login, creation, editing and deletion, then try the same endpoints without signing in. The existing `npm test` script is a placeholder (not a passing suite). This educational authentication implementation is not production-hardened; do not use real credentials or expose it to the internet without a security review.
+Use disposable local accounts and sample posts. Check registration, login, creation, editing and deletion, then try the same endpoints without signing in. Run `npm test` to exercise the actual HTTP server's public pages, unauthenticated route protection and rejection of malformed registration/login payloads. This test uses a random local loopback port and no real database or credentials. It does **not** exercise authenticated MongoDB CRUD; use a disposable local MongoDB instance for those manual checks. This educational authentication implementation is not production-hardened; do not use real credentials or expose it to the internet without a security review.
 
 Apache-2.0; see [LICENSE](LICENSE).

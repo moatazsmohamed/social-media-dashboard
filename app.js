@@ -65,9 +65,18 @@ app.get('/login', (req, res) => res.sendFile(path.join(__dirname, 'public', 'log
 app.get('/post', requireAuth, (req, res) => res.sendFile(path.join(__dirname, 'public', 'post.html')));
 app.get('/index', requireAuth, (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
+// Reject missing, blank or non-string credentials before constructing a
+// MongoDB query. In particular, JSON objects must not become query operators.
+function nonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
 /* ------------- User registration ------------- */
 app.post('/register', async (req, res) => {
   const { username, email, password } = req.body;
+  if (![username, email, password].every(nonEmptyString)) {
+    return res.status(400).json({ message: 'Provide a non-empty username, email and password' });
+  }
 
   try {
     // Check if the user already exists
@@ -95,6 +104,9 @@ app.post('/register', async (req, res) => {
 /* ------------- User login ------------- */
 app.post('/login', async (req, res) => {
   const { username, password } = req.body;
+  if (![username, password].every(nonEmptyString)) {
+    return res.status(400).json({ message: 'Provide a non-empty username and password' });
+  }
 
   try {
     // Check if the user exists with the provided credentials
